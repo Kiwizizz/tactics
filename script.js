@@ -96,7 +96,7 @@ ball.addEventListener('pointerup', () => {
     saveData();
 });
 
-// Pelaajien lisäys (omat tai vastustajat)
+// Pelaajien lisäys
 function addPlayer(isOpponent = false, x = 50, y = 50) {
     const player = {
         id: nextPlayerId++,
@@ -123,7 +123,6 @@ function renderPlayers() {
         token.style.left = `${player.x}%`;
         token.style.top = `${player.y}%`;
 
-        // Klikkaamalla numeroa voi vaihtaa sen
         token.addEventListener('click', (e) => {
             e.stopPropagation();
             const newNum = prompt('Anna uusi numero / kirjain pelaajalle:', player.number);
@@ -175,7 +174,7 @@ function renderPlayers() {
 
 // Tallennus ja lataus
 function loadData() {
-    const saved = localStorage.getItem('futsal_app_state_v2');
+    const saved = localStorage.getItem('futsal_app_state_v3');
     if (saved) {
         const data = JSON.parse(saved);
         fieldSizeSelect.value = data.fieldSize || 'full';
@@ -193,11 +192,10 @@ function loadData() {
             nextPlayerId = Math.max(...players.map(p => p.id)) + 1;
         }
     } else {
-        // Oletuspelaajat (omat siniset ja vastustajat punaiset)
-        addPlayer(false, 30, 50);
-        addPlayer(false, 50, 70);
-        addPlayer(true, 50, 30);
-        addPlayer(true, 70, 50);
+        addPlayer(false, 30, 65);
+        addPlayer(false, 50, 80);
+        addPlayer(true, 50, 20);
+        addPlayer(true, 70, 35);
     }
     updateBallPosition();
     renderPlayers();
@@ -212,7 +210,7 @@ function saveData() {
         ballPos: ballPos,
         players: players
     };
-    localStorage.setItem('futsal_app_state_v2', JSON.stringify(data));
+    localStorage.setItem('futsal_app_state_v3', JSON.stringify(data));
 }
 
 // Käynnistys

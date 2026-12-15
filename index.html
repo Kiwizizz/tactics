@@ -55,10 +55,34 @@
         <section class="card field-card">
             <h2>Futsal-kenttä</h2>
             <div id="futsal-field" class="full-field">
-                <div class="goal-area top"></div>
-                <div class="center-circle"></div>
+                <!-- Oikeat futsal-kentän merkinnät ja viivat -->
+                <div class="touchline"></div>
                 <div class="center-line"></div>
-                <div class="goal-area bottom"></div>
+                <div class="center-circle"></div>
+                <div class="center-spot"></div>
+                
+                <!-- Yläpääty (Vastustaja) -->
+                <div class="goal top-goal"></div>
+                <div class="penalty-area top-penalty">
+                    <div class="penalty-arc top-arc"></div>
+                </div>
+                <div class="penalty-spot top-spot"></div>
+                <div class="second-penalty-spot top-second-spot"></div>
+
+                <!-- Alapääty (Oma) -->
+                <div class="goal bottom-goal"></div>
+                <div class="penalty-area bottom-penalty">
+                    <div class="penalty-arc bottom-arc"></div>
+                </div>
+                <div class="penalty-spot bottom-spot"></div>
+                <div class="second-penalty-spot bottom-second-spot"></div>
+
+                <!-- Kulmakaaret -->
+                <div class="corner-arc top-left"></div>
+                <div class="corner-arc top-right"></div>
+                <div class="corner-arc bottom-left"></div>
+                <div class="corner-arc bottom-right"></div>
+
                 <!-- Pallo -->
                 <div id="ball" class="ball-token">⚽</div>
             </div>
