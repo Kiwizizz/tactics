@@ -1,0 +1,256 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background-color: #f0f2f5;
+    color: #333;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 20px;
+    min-height: 100vh;
+}
+
+.app-container {
+    width: 100%;
+    max-width: 1000px;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 20px;
+}
+
+@media (min-width: 900px) {
+    .app-container {
+        grid-template-columns: 280px 1fr;
+    }
+}
+
+.card {
+    background: #ffffff;
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    border: 1px solid #e1e4e8;
+    display: flex;
+    flex-direction: column;
+}
+
+h2 {
+    font-size: 1.2rem;
+    margin-bottom: 12px;
+    color: #2c3e50;
+    text-align: center;
+}
+
+.control-group {
+    margin-bottom: 12px;
+}
+
+.control-group.hidden {
+    display: none;
+}
+
+.control-group label {
+    display: block;
+    font-size: 0.9rem;
+    margin-bottom: 4px;
+    color: #64748b;
+}
+
+.app-input {
+    width: 100%;
+    padding: 10px;
+    font-size: 1rem;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    outline: none;
+    background-color: #fff;
+    transition: border-color 0.2s, box-shadow 0.2s;
+    font-family: inherit;
+}
+
+.app-input:focus {
+    border-color: #3b82f6;
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15);
+}
+
+.button-group {
+    display: flex;
+    gap: 8px;
+    margin-top: 8px;
+}
+
+.app-btn {
+    flex: 1;
+    padding: 10px 12px;
+    font-size: 0.95rem;
+    background-color: #3b82f6;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 500;
+    transition: background-color 0.2s;
+}
+
+.app-btn:hover {
+    background-color: #2563eb;
+}
+
+.app-btn.opponent {
+    background-color: #ef4444;
+}
+
+.app-btn.opponent:hover {
+    background-color: #dc2626;
+}
+
+.app-btn.secondary {
+    background-color: #64748b;
+    width: 100%;
+}
+
+.app-btn.secondary:hover {
+    background-color: #475569;
+}
+
+/* Futsal-kenttä */
+.field-card {
+    align-items: center;
+}
+
+#futsal-field {
+    width: 100%;
+    height: 450px;
+    background-color: #2e7d32;
+    border: 3px solid #ffffff;
+    border-radius: 8px;
+    position: relative;
+    overflow: hidden;
+    transition: height 0.3s ease;
+    touch-action: none;
+}
+
+#futsal-field.half-field {
+    height: 250px;
+}
+
+.center-line {
+    position: absolute;
+    top: 50%;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background-color: rgba(255, 255, 255, 0.6);
+}
+
+.center-circle {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 80px;
+    height: 80px;
+    border: 2px solid rgba(255, 255, 255, 0.6);
+    border-radius: 50%;
+}
+
+.goal-area.top {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 140px;
+    height: 40px;
+    border: 2px solid rgba(255, 255, 255, 0.6);
+    border-top: none;
+}
+
+.goal-area.bottom {
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 140px;
+    height: 40px;
+    border: 2px solid rgba(255, 255, 255, 0.6);
+    border-bottom: none;
+}
+
+.field-hint {
+    font-size: 0.85rem;
+    color: #64748b;
+    margin-top: 10px;
+    text-align: center;
+}
+
+/* Pelaajanappulat kentällä */
+.player-token {
+    position: absolute;
+    width: 36px;
+    height: 36px;
+    background-color: #3b82f6; /* Omat pelaajat: sininen */
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    font-size: 0.9rem;
+    cursor: grab;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.3);
+    user-select: none;
+    border: 2px solid white;
+    transform: translate(-50%, -50%);
+}
+
+.player-token.opponent {
+    background-color: #ef4444; /* Vastustajat: punainen */
+}
+
+.player-token:active {
+    cursor: grabbing;
+}
+
+.player-token .remove-token {
+    position: absolute;
+    top: -6px;
+    right: -6px;
+    background: #333;
+    color: white;
+    border-radius: 50%;
+    width: 16px;
+    height: 16px;
+    font-size: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+}
+
+/* Pallo kentällä */
+.ball-token {
+    position: absolute;
+    width: 28px;
+    height: 28px;
+    background-color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1rem;
+    cursor: grab;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.3);
+    user-select: none;
+    border: 1px solid #ccc;
+    transform: translate(-50%, -50%);
+    z-index: 10;
+}
+
+.ball-token:active {
+    cursor: grabbing;
+}

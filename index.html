@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Futsal Taktiikkataulu</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Vasen: Työkalut & Asetukset -->
+        <section class="card">
+            <h2>Taktiikka-asetukset</h2>
+            <div class="control-group">
+                <label>Kentän koko:</label>
+                <select id="field-size" class="app-input">
+                    <option value="full">Koko kenttä</option>
+                    <option value="half">Puoli kenttää</option>
+                </select>
+            </div>
+            <div class="control-group">
+                <label>Pelitilanne:</label>
+                <select id="game-mode" class="app-input">
+                    <option value="play">Pelitilanne</option>
+                    <option value="set-piece">Erikoistilanne</option>
+                </select>
+            </div>
+            
+            <!-- Erikoistilanteen lisäasetukset -->
+            <div id="set-piece-options" class="control-group hidden">
+                <label>Erikoistilanteen tyyppi:</label>
+                <select id="set-piece-type" class="app-input">
+                    <option value="corner">Kulmapotku</option>
+                    <option value="sideline">Sivurajapotku</option>
+                </select>
+                
+                <label style="margin-top: 10px;">Puolisko / Sijainti:</label>
+                <select id="set-piece-position" class="app-input">
+                    <option value="opp-left">Vastustajan puoli, Vasen</option>
+                    <option value="opp-right">Vastustajan puoli, Oikea</option>
+                    <option value="own-left">Oma puoli, Vasen</option>
+                    <option value="own-right">Oma puoli, Oikea</option>
+                </select>
+            </div>
+
+            <div class="button-group">
+                <button id="add-player-btn" class="app-btn">Lisää omat</button>
+                <button id="add-opponent-btn" class="app-btn opponent">Lisää vastustaja</button>
+            </div>
+            
+            <button id="reset-ball-btn" class="app-btn secondary" style="margin-top: 10px;">Palauta pallo keskelle</button>
+        </section>
+
+        <!-- Keskellä: Futsal-kenttä -->
+        <section class="card field-card">
+            <h2>Futsal-kenttä</h2>
+            <div id="futsal-field" class="full-field">
+                <div class="goal-area top"></div>
+                <div class="center-circle"></div>
+                <div class="center-line"></div>
+                <div class="goal-area bottom"></div>
+                <!-- Pallo -->
+                <div id="ball" class="ball-token">⚽</div>
+            </div>
+            <p class="field-hint">Raahaa pelaajia ja palloa. Klikkaa pelaajan numeroa vaihtaaksesi sen.</p>
+        </section>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
